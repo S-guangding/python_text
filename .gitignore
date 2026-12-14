@@ -1,0 +1,19 @@
+# Python cache and local environments
+.vscode/settings.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Trained model checkpoints
+*.png
+*.pth
+
+# Local datasets and input images
+CNN_project/data/
+CNN_project/picture/
+demo/data/
+OCR_Project/picture/
+
+# Generated OCR results
+OCR_Project/ocr_system/output/
