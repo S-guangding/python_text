@@ -1,3 +1,10 @@
+"""
+
+4.
+划分数据集
+
+"""
+
 import os
 import random
 from shutil import copy
