@@ -28,7 +28,7 @@ class Recognizer(nn.Module):
         self.fc1 = nn.Linear(in_features=16*5*5, out_features=120)
         self.fc2 = nn.Linear(in_features=120, out_features=84)
         self.fc3 = nn.Linear(in_features=84, out_features=10)
-
+    #前向传播过程
     def forward(self, x):
         x = self.sig(self.conv1(x))
         x = self.s1(x)
@@ -44,6 +44,9 @@ class Recognizer(nn.Module):
 
 
 if __name__ == "__main__":
+    #选择使用CUDA还是cpu
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    #将模型放入硬件
     model = Recognizer().to(device)
+    #打印模型结构
     print(summary(model, (1, 28, 28)))
