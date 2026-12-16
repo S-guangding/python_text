@@ -33,7 +33,7 @@ def test_model(model, test_dataloader):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = model.to(device)
     #加载训练好的模型参数
-    model.load_state_dict(torch.load("./resnet_best_model.pth"))
+    model.load_state_dict(torch.load("./googlenet_best_model.pth"))
     #设置为评估模式
     model.eval()
     #测试集准确率
@@ -58,6 +58,6 @@ def test_model(model, test_dataloader):
 
 if __name__ == "__main__":
     test_dataloader = test_data()
-    model = ResNet(Residual)
+    model = GoogLeNet(Inception)
     test_model(model, test_dataloader)
 

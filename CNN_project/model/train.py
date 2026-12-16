@@ -10,7 +10,6 @@ from torchvision import transforms
 import torch.utils.data as data
 import matplotlib.pyplot as plt
 from model import GoogLeNet, Inception
-from model_resnet import Residual, ResNet
 import time
 import copy
 import pandas as pd
@@ -127,7 +126,7 @@ def train_model(model, train_dataloader, val_dataloader, num_epochs=10):
 
     #保存最佳模型权重
 
-    torch.save(best_model_wts, "./resnet_best_model.pth")            
+    torch.save(best_model_wts, "./googlenet_best_model.pth")            
     print(f"Best model saved with accuracy: {best_acc:.4f}")
     #保存训练过程
     train_process = pd.DataFrame(data={
@@ -164,7 +163,7 @@ def matplot_acc_loss(train_process):
 
 
 if __name__ == "__main__":
-    ResNet = ResNet(Residual)
+    GoogLeNet = GoogLeNet(Inception)
     train_dataloader, val_dataloader = train_val_data()
-    train_process = train_model(ResNet, train_dataloader, val_dataloader, num_epochs=30)
+    train_process = train_model(GoogLeNet, train_dataloader, val_dataloader, num_epochs=30)
     matplot_acc_loss(train_process)
